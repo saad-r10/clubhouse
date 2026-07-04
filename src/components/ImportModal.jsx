@@ -14,7 +14,7 @@ const PLATFORMS = {
     accept: '.csv',
     instructions: [
       'Go to letterboxd.com → Settings → Import & Export',
-      'Click "Export your data" — you\'ll receive a .zip via email',
+      'Click "Export your data" - you\'ll receive a .zip via email',
       'Open the zip and upload the ratings.csv file here',
     ],
     note: 'Imports your rated films. Unrated watched films are also accepted (from diary.csv).',
@@ -143,7 +143,7 @@ export default function ImportModal({ onClose, onImported }) {
             </div>
           )}
 
-          {/* Platform selected — upload flow */}
+          {/* Platform selected - upload flow */}
           {!result && platform && (
             <>
               <button onClick={reset} className="flex items-center gap-1.5 text-sm text-t40 hover:text-t70 transition-colors">

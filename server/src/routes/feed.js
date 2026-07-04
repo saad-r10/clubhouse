@@ -31,7 +31,7 @@ function activityLabel(type) {
   return map[type] || type
 }
 
-// GET /api/feed — global activity from all clubs the user is in
+// GET /api/feed - global activity from all clubs the user is in
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   // Get clubs the user is in
   const myClubIds = (await prisma.clubMember.findMany({

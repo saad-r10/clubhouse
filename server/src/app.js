@@ -48,7 +48,7 @@ const isTest = process.env.NODE_ENV === 'test'
 function makeHandler(label) {
   return (req, res, _next, options) => {
     if (!isTest) {
-      console.warn(`[rate-limit] ${label} hit — ${req.method} ${req.path} from ${req.ip}`)
+      console.warn(`[rate-limit] ${label} hit - ${req.method} ${req.path} from ${req.ip}`)
     }
     res
       .status(options.statusCode)
@@ -112,7 +112,7 @@ app.use('/api/achievements', achievementRoutes)
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, env: process.env.NODE_ENV }))
 
-// Serve the built frontend (single-service deploy) — must come after API routes
+// Serve the built frontend (single-service deploy) - must come after API routes
 // so unmatched /api/* requests still fall through to the JSON error handler.
 if (!isDev) {
   const __dirname = path.dirname(fileURLToPath(import.meta.url))

@@ -1,8 +1,8 @@
 /**
- * demo.js — In-memory mock data for the GitHub Pages static demo.
+ * demo.js - In-memory mock data for the GitHub Pages static demo.
  *
  * VITE_DEMO_MODE=true bakes this into the bundle. The real app (npm run dev)
- * never imports this path — api/client.js routes to the real Express backend.
+ * never imports this path - api/client.js routes to the real Express backend.
  *
  * State is backed by sessionStorage so it survives tab navigation but resets
  * when the browser tab is closed (matching user expectations for a demo).
@@ -113,10 +113,10 @@ function initState() {
     },
     posts: {
       1: [
-        { id: 1, title: "The video game metaphors in ch.12 — intentional or incidental?", body: "I kept thinking about how Zevin uses the language of 'game over' to describe real endings.", time: '2 days ago', user: SEED_USERS[1], likeCount: 4, replyCount: 2, likedByMe: false, replies: [
+        { id: 1, title: "The video game metaphors in ch.12 - intentional or incidental?", body: "I kept thinking about how Zevin uses the language of 'game over' to describe real endings.", time: '2 days ago', user: SEED_USERS[1], likeCount: 4, replyCount: 2, likedByMe: false, replies: [
           { id: 1, text: "Definitely intentional. The whole book is built on the idea that we get to restart, revise, iterate.", time: '2 days ago', user: SEED_USERS[2] },
         ]},
-        { id: 2, title: "Sadie vs Sam — who do you relate to more?", body: "I'm firmly Team Sadie.", time: '4 days ago', user: SEED_USERS[3], likeCount: 7, replyCount: 1, likedByMe: false, replies: [] },
+        { id: 2, title: "Sadie vs Sam - who do you relate to more?", body: "I'm firmly Team Sadie.", time: '4 days ago', user: SEED_USERS[3], likeCount: 7, replyCount: 1, likedByMe: false, replies: [] },
       ],
       2: [
         { id: 3, title: "The courtroom scenes and objective truth", body: "Triet builds the entire film around the impossibility of ever knowing what really happened.", time: '3 days ago', user: SEED_USERS[2], likeCount: 5, replyCount: 1, likedByMe: false, replies: [] },
@@ -135,7 +135,7 @@ function initState() {
   }
 }
 
-// Mutable demo state — initialised from sessionStorage or seed data
+// Mutable demo state - initialised from sessionStorage or seed data
 let _state = initState()
 
 function persist() { saveSession(_state) }
@@ -168,7 +168,7 @@ export const ME = DEFAULT_USER
 // ── Static + dynamic handlers ────────────────────────────────────────────
 
 export const DEMO_HANDLERS = {
-  // Auth — use provided credentials, not hardcoded Alex Chen
+  // Auth - use provided credentials, not hardcoded Alex Chen
   '/auth/refresh': async () => ({ accessToken: 'demo-token' }),
 
   '/auth/login': async (_, body) => {
@@ -208,7 +208,7 @@ export const DEMO_HANDLERS = {
     return { ok: true }
   },
 
-  '/auth/forgot-password': async () => ({ message: 'Demo mode — no email sent. Try logging in with any credentials.' }),
+  '/auth/forgot-password': async () => ({ message: 'Demo mode - no email sent. Try logging in with any credentials.' }),
 
   // Users
   '/users/me': async () => ({
@@ -228,7 +228,7 @@ export const DEMO_HANDLERS = {
     return _state.user
   },
 
-  // Clubs — GET returns mutable list
+  // Clubs - GET returns mutable list
   '/clubs': async () => {
     await delay()
     return _state.clubs.map(c => ({
@@ -462,7 +462,7 @@ export function matchDemoHandler(method, path, body) {
     }
   }
 
-  // Create club — adds to the mutable list
+  // Create club - adds to the mutable list
   if (path === '/clubs' && method === 'POST') {
     return async () => {
       const DEFAULTS = { book: { emoji: '📚', accentColor: '#C47D5A', bgColor: '#2A1A0E' }, film: { emoji: '🎬', accentColor: '#6B8DD6', bgColor: '#0D1528' }, podcast: { emoji: '🎙️', accentColor: '#4AADAB', bgColor: '#0D2020' }, game: { emoji: '🎮', accentColor: '#9B6DB5', bgColor: '#1A1028' } }

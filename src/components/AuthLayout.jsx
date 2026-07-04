@@ -16,7 +16,7 @@ const FEATURES = [
 export default function AuthLayout({ children }) {
   return (
     <div className="min-h-screen flex" style={{ background: 'var(--bg)' }}>
-      {/* Brand panel — desktop only */}
+      {/* Brand panel - desktop only */}
       <div
         className="hidden lg:flex lg:w-[46%] xl:w-[42%] flex-col justify-between p-10 xl:p-14 relative overflow-hidden flex-shrink-0"
         style={{
@@ -62,7 +62,7 @@ export default function AuthLayout({ children }) {
             Track what you love,<br />together.
           </h1>
           <p className="text-sm leading-relaxed mb-8" style={{ color: 'rgba(245,240,232,0.55)' }}>
-            Hobbyist brings your group together around the books, films, games, and podcasts you're all into — with shared ratings, discussions, and activity feeds.
+            Hobbyist brings your group together around the books, films, games, and podcasts you're all into - with shared ratings, discussions, and activity feeds.
           </p>
 
           {/* Feature list */}

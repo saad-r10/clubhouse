@@ -54,7 +54,7 @@ async function formatClub(club, userId) {
   }
 }
 
-// GET /api/clubs — my clubs
+// GET /api/clubs - my clubs
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   const memberships = await prisma.clubMember.findMany({
     where: { userId: req.userId },
@@ -66,7 +66,7 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
   res.json(clubs)
 }))
 
-// GET /api/clubs/explore — all public clubs (not joined)
+// GET /api/clubs/explore - all public clubs (not joined)
 router.get('/explore', requireAuth, asyncHandler(async (req, res) => {
   const myIds = (await prisma.clubMember.findMany({
     where: { userId: req.userId }, select: { clubId: true }
@@ -82,7 +82,7 @@ router.get('/explore', requireAuth, asyncHandler(async (req, res) => {
   res.json(formatted)
 }))
 
-// GET /api/clubs/:id — single club with full detail
+// GET /api/clubs/:id - single club with full detail
 router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
   const clubId = Number(req.params.id)
   const membership = await prisma.clubMember.findUnique({
@@ -170,7 +170,7 @@ router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
   })
 }))
 
-// POST /api/clubs — create
+// POST /api/clubs - create
 router.post('/', requireAuth, [
   body('name').isLength({ min: 1, max: 80 }).trim(),
   body('type').isIn(['book', 'film', 'podcast', 'game']),
@@ -228,7 +228,7 @@ router.delete('/:id/leave', requireAuth, asyncHandler(async (req, res) => {
   res.json({ ok: true })
 }))
 
-// PUT /api/clubs/:id/progress — update my progress on current item
+// PUT /api/clubs/:id/progress - update my progress on current item
 router.put('/:id/progress', requireAuth, [
   body('progress').isInt({ min: 0, max: 100 }),
 ], asyncHandler(async (req, res) => {
@@ -247,7 +247,7 @@ router.put('/:id/progress', requireAuth, [
   res.json({ progress })
 }))
 
-// POST /api/clubs/:id/items — add item to club (admin only)
+// POST /api/clubs/:id/items - add item to club (admin only)
 router.post('/:id/items', requireAuth, [
   body('title').isLength({ min: 1, max: 200 }).trim(),
   body('subtitle').optional().trim(),
@@ -285,7 +285,7 @@ router.post('/:id/items', requireAuth, [
   res.status(201).json(item)
 }))
 
-// POST /api/clubs/:id/rate — rate current item
+// POST /api/clubs/:id/rate - rate current item
 router.post('/:id/rate', requireAuth, [
   body('rating').isFloat({ min: 1, max: 5 }),
   body('review').optional().trim(),

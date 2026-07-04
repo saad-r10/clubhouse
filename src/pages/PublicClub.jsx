@@ -34,7 +34,7 @@ export default function PublicClub() {
         setClub(data)
         setStatus('ok')
         const prevTitle = document.title
-        document.title = `${data.name} — Hobbyist`
+        document.title = `${data.name} - Hobbyist`
         setMetaTag('og:title', data.name)
         setMetaTag('og:description', data.description || `A ${data.type} club with ${data.memberCount} members on Hobbyist`)
         setMetaTag('og:type', 'website')

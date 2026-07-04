@@ -149,16 +149,16 @@
    Fluid sizes (xl and up) use clamp() so headings scale
    smoothly between mobile and desktop viewports. */
 :root {
-  --fs-xs:   0.75rem;                                  /* 12px — captions, meta */
-  --fs-sm:   0.8125rem;                                /* 13px — small labels */
-  --fs-base: 0.9375rem;                                /* 15px — body text */
-  --fs-md:   1.0625rem;                                /* 17px — emphasized body */
-  --fs-lg:   1.25rem;                                  /* 20px — modal/card titles */
-  --fs-xl:   clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);  /* 22-26px — section titles */
-  --fs-2xl:  clamp(1.625rem, 1.4rem + 1.25vw, 2.125rem);  /* 26-34px — sub-page titles */
-  --fs-3xl:  clamp(2rem, 1.7rem + 2vw, 2.75rem);          /* 32-44px — page titles */
-  --fs-4xl:  clamp(2.5rem, 2rem + 3vw, 3.5rem);           /* 40-56px — hero headings */
-  --fs-5xl:  clamp(3rem, 2.3rem + 4.5vw, 4.5rem);         /* 48-72px — display/landing */
+  --fs-xs:   0.75rem;                                  /* 12px - captions, meta */
+  --fs-sm:   0.8125rem;                                /* 13px - small labels */
+  --fs-base: 0.9375rem;                                /* 15px - body text */
+  --fs-md:   1.0625rem;                                /* 17px - emphasized body */
+  --fs-lg:   1.25rem;                                  /* 20px - modal/card titles */
+  --fs-xl:   clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);  /* 22-26px - section titles */
+  --fs-2xl:  clamp(1.625rem, 1.4rem + 1.25vw, 2.125rem);  /* 26-34px - sub-page titles */
+  --fs-3xl:  clamp(2rem, 1.7rem + 2vw, 2.75rem);          /* 32-44px - page titles */
+  --fs-4xl:  clamp(2.5rem, 2rem + 3vw, 3.5rem);           /* 40-56px - hero headings */
+  --fs-5xl:  clamp(3rem, 2.3rem + 4.5vw, 4.5rem);         /* 48-72px - display/landing */
 
   /* Motion */
   --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
@@ -220,14 +220,14 @@ body {
   50%       { transform: scale(1.2) rotate(4deg); }
 }
 
-/* Card hover lift — subtle elevation on hover for non-button cards */
+/* Card hover lift - subtle elevation on hover for non-button cards */
 .card-hover {
   transition: transform var(--duration-fast) var(--ease-out),
               box-shadow var(--duration-fast) var(--ease-out);
 }
 .card-hover:hover { transform: translateY(-2px); box-shadow: var(--elevation-2); }
 
-/* Staggered list entrance — apply to direct list items */
+/* Staggered list entrance - apply to direct list items */
 @keyframes staggerIn {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }

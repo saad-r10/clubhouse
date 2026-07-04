@@ -75,7 +75,7 @@ app.use('/api/cover-art', coverArtRoutes)
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, env: process.env.NODE_ENV }))
 
-// Serve the built frontend (single-service deploy) — must come after API routes
+// Serve the built frontend (single-service deploy) - must come after API routes
 // so unmatched /api/* requests still fall through to the JSON error handler.
 if (!isDev) {
   const __dirname = path.dirname(fileURLToPath(import.meta.url))

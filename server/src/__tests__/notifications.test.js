@@ -115,7 +115,7 @@ describe('reply and like notifications', () => {
     let ownerInbox = await auth(request(app).get('/api/notifications'), owner.accessToken)
     expect(ownerInbox.body.notifications.filter(n => n.type === 'like')).toHaveLength(1)
 
-    // Unlike, then like again — should not create a second notification entry beyond this point's check
+    // Unlike, then like again - should not create a second notification entry beyond this point's check
     await auth(request(app).post(`/api/posts/${postId}/react`), other.accessToken).send({ emoji: '👍' })
 
     await auth(request(app).post(`/api/posts/${postId}/react`), owner.accessToken).send({ emoji: '👍' })

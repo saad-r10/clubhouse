@@ -277,7 +277,7 @@ function ReactionBar({ reactions = [], onReact, compact = false }) {
     <div className="flex items-center gap-1 flex-wrap relative">
       {reactions.map(r => (
         <button key={r.emoji} onClick={() => onReact(r.emoji)}
-          aria-label={`${r.emoji} — ${r.count} ${r.count === 1 ? 'reaction' : 'reactions'}${r.reactedByMe ? ', reacted' : ''}`}
+          aria-label={`${r.emoji} - ${r.count} ${r.count === 1 ? 'reaction' : 'reactions'}${r.reactedByMe ? ', reacted' : ''}`}
           aria-pressed={r.reactedByMe}
           className="flex items-center gap-0.5 rounded-full text-xs transition-all hover:scale-110 active:scale-95 focus-ring"
           style={{
@@ -1231,7 +1231,7 @@ function ClubDetail({ clubId, currentUser, onBack, pendingSubTab }) {
 
           <div className="px-4 pb-4" style={{ marginTop: -32 }}>
             <div className="flex items-end gap-4">
-              {/* Cover block — overlaps the banner */}
+              {/* Cover block - overlaps the banner */}
               <div className="w-14 h-20 rounded-xl flex items-center justify-center shrink-0 border border-t08"
                 style={{ background: club.currentItem.coverColor || 'var(--surface2)', boxShadow: 'var(--shadow-md)' }}>
                 <TypeIcon type={club.type} size={20} />
@@ -1255,10 +1255,10 @@ function ClubDetail({ clubId, currentUser, onBack, pendingSubTab }) {
                     color: overdue ? '#ef4444' : urgent ? '#f97316' : 'var(--accent)' }}>
                   <Calendar size={10} />
                   {overdue
-                    ? `${label} — ${Math.abs(days)}d overdue`
+                    ? `${label} - ${Math.abs(days)}d overdue`
                     : days === 0
-                      ? `${label} — today!`
-                      : `${label} — ${days}d left`}
+                      ? `${label} - today!`
+                      : `${label} - ${days}d left`}
                 </div>
               )
             })()}
@@ -1657,7 +1657,7 @@ function Discover({ onSelectClub: _onSelectClub }) {
         </div>
       )}
 
-      {/* Discovery sections — only show when not searching */}
+      {/* Discovery sections - only show when not searching */}
       {!hasSearch && (
         <>
           {/* Featured carousel for trending clubs */}
@@ -1679,7 +1679,7 @@ function Discover({ onSelectClub: _onSelectClub }) {
               )}
             </>
           ) : (
-            <EmptyState icon={Compass} title="No clubs to discover yet" sub="Be the first — create a public club!" />
+            <EmptyState icon={Compass} title="No clubs to discover yet" sub="Be the first - create a public club!" />
           )}
 
           <DiscoverSection
@@ -1879,8 +1879,8 @@ function downloadWrapUp(wrapup) {
   const stats = [
     { val: String(wrapup.thisYear), label: 'Finished this year', color: '#E8A020' },
     { val: String(wrapup.longestStreak), label: 'Day streak', color: '#3DBFBD' },
-    { val: wrapup.topRated ? wrapup.topRated.title.slice(0, 18) : '—', label: 'Top rated', color: TYPE_RAW_COLORS[wrapup.topRated?.type] || '#C47D5A' },
-    { val: wrapup.topTypeThisYear ? wrapup.topTypeThisYear.charAt(0).toUpperCase() + wrapup.topTypeThisYear.slice(1) + 's' : '—', label: 'Favourite type', color: TYPE_RAW_COLORS[wrapup.topTypeThisYear] || '#6B8DD6' },
+    { val: wrapup.topRated ? wrapup.topRated.title.slice(0, 18) : '-', label: 'Top rated', color: TYPE_RAW_COLORS[wrapup.topRated?.type] || '#C47D5A' },
+    { val: wrapup.topTypeThisYear ? wrapup.topTypeThisYear.charAt(0).toUpperCase() + wrapup.topTypeThisYear.slice(1) + 's' : '-', label: 'Favourite type', color: TYPE_RAW_COLORS[wrapup.topTypeThisYear] || '#6B8DD6' },
   ]
 
   stats.forEach((s, i) => {
@@ -1933,7 +1933,7 @@ function Analytics() {
       <div className="grid grid-cols-2 gap-3">
         {[
           { label: 'Finished', val: summary?.finished ?? 0, color: 'var(--accent)' },
-          { label: 'Avg rating', val: summary?.avgRating ? `${summary.avgRating}★` : '—', color: 'var(--accent2)' },
+          { label: 'Avg rating', val: summary?.avgRating ? `${summary.avgRating}★` : '-', color: 'var(--accent2)' },
           { label: 'Clubs', val: summary?.clubs ?? 0, color: 'var(--color-film)' },
           { label: 'This year', val: summary?.thisYear ?? 0, color: 'var(--color-book)' },
         ].map(s => (
@@ -2047,8 +2047,8 @@ function Analytics() {
             {[
               { val: yearlyWrapup.thisYear, label: 'Finished', color: 'var(--accent)' },
               { val: yearlyWrapup.longestStreak, label: 'Day streak', color: 'var(--accent2)' },
-              { val: yearlyWrapup.topTypeThisYear ? yearlyWrapup.topTypeThisYear.charAt(0).toUpperCase() + yearlyWrapup.topTypeThisYear.slice(1) + 's' : '—', label: 'Fave type', color: TYPE_COLORS[yearlyWrapup.topTypeThisYear] || 'var(--accent)' },
-              { val: yearlyWrapup.topRated?.title || '—', label: 'Top rated', color: TYPE_COLORS[yearlyWrapup.topRated?.type] || 'var(--color-book)', truncate: true },
+              { val: yearlyWrapup.topTypeThisYear ? yearlyWrapup.topTypeThisYear.charAt(0).toUpperCase() + yearlyWrapup.topTypeThisYear.slice(1) + 's' : '-', label: 'Fave type', color: TYPE_COLORS[yearlyWrapup.topTypeThisYear] || 'var(--accent)' },
+              { val: yearlyWrapup.topRated?.title || '-', label: 'Top rated', color: TYPE_COLORS[yearlyWrapup.topRated?.type] || 'var(--color-book)', truncate: true },
             ].map(s => (
               <div key={s.label} className="p-4" style={{ borderColor: 'var(--border-08)' }}>
                 <p className={`text-xl font-bold ${s.truncate ? 'truncate' : ''}`} style={{ color: s.color }}>{s.val}</p>
@@ -2259,7 +2259,7 @@ function Profile({ onLogout }) {
           {[
             { val: analytics?.summary?.finished ?? me?.stats?.finished ?? 0, label: 'Finished' },
             { val: me?.stats?.clubs ?? 0, label: 'Clubs' },
-            { val: analytics?.summary?.avgRating ? `${analytics.summary.avgRating}★` : '—', label: 'Avg rating' },
+            { val: analytics?.summary?.avgRating ? `${analytics.summary.avgRating}★` : '-', label: 'Avg rating' },
           ].map((s, i) => (
             <div key={i} className={`py-4 text-center ${i < 2 ? 'border-r border-t08' : ''}`}>
               <p className="text-fs-xl font-bold font-display" style={{ color: 'var(--accent)' }}>{s.val}</p>
@@ -2419,7 +2419,7 @@ function DemoBanner() {
     <div className="flex items-center justify-between px-4 py-2 text-xs font-medium"
       style={{ background: 'var(--accent)', color: 'var(--accent-text)', zIndex: 50, position: 'relative' }}>
       <span>
-        <strong>Demo mode</strong> — data persists within this browser tab and resets when you close it.
+        <strong>Demo mode</strong> - data persists within this browser tab and resets when you close it.
         {' '}<a href="https://github.com/saad-r10/hobbyist#getting-started" target="_blank" rel="noopener noreferrer"
           className="underline opacity-80 hover:opacity-100">Run locally</a> for the full app.
       </span>

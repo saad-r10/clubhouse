@@ -7,7 +7,7 @@ import { formatActivity } from '../lib/activityFormat.js'
 const router = Router()
 const prisma = new PrismaClient()
 
-// GET /api/feed — global activity from all clubs the user is in
+// GET /api/feed - global activity from all clubs the user is in
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   const myClubIds = (await prisma.clubMember.findMany({
     where: { userId: req.userId }, select: { clubId: true }

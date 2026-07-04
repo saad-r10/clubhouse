@@ -11,7 +11,7 @@ import Onboarding from './pages/Onboarding.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import PublicClub from './pages/PublicClub.jsx'
 
-// GitHub Pages can't handle BrowserRouter paths — use HashRouter for demo build
+// GitHub Pages can't handle BrowserRouter paths - use HashRouter for demo build
 const Router = import.meta.env.VITE_DEMO_MODE === 'true' ? HashRouter : BrowserRouter
 
 function RequireAuth({ children }) {

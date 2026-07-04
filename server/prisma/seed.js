@@ -97,7 +97,7 @@ async function main() {
   }
   const item1Current = await prisma.clubItem.create({ data: {
     clubId: club1.id, title: 'Tomorrow, and Tomorrow, and Tomorrow', subtitle: 'Gabrielle Zevin',
-    description: "A dazzling novel about creativity, failure, and the lifelong bonds forged in the pursuit of making something from nothing — told through three decades of video game development.",
+    description: "A dazzling novel about creativity, failure, and the lifelong bonds forged in the pursuit of making something from nothing - told through three decades of video game development.",
     coverColor: '#5A3520', type: 'book', status: 'current',
   }})
   await prisma.clubItem.create({ data: { clubId: club1.id, title: 'The Midnight Library', subtitle: 'Matt Haig', coverColor: '#1A2850', type: 'book', status: 'past', finishedAt: new Date(Date.now() - 45 * 86400000) } })
@@ -110,14 +110,14 @@ async function main() {
   await addPosts(club1.id,
     club1Members.map(u => u.id),
     [
-      { au: 1, daysAgo: 2, title: "The video game metaphors in ch.12 — intentional or incidental?", body: "I kept thinking about how Zevin uses the language of 'game over' to describe real endings. Is this just clever theming or does it cut deeper into the whole book's thesis?", likes: [0,2,3,5], replies: [
+      { au: 1, daysAgo: 2, title: "The video game metaphors in ch.12 - intentional or incidental?", body: "I kept thinking about how Zevin uses the language of 'game over' to describe real endings. Is this just clever theming or does it cut deeper into the whole book's thesis?", likes: [0,2,3,5], replies: [
         { au: 2, text: "Definitely intentional. The whole book is built on the idea that we get to restart, revise, iterate. Failure is a mechanic, not a verdict.", daysAgo: 2 },
-        { au: 0, text: "What got me is how 'loading' feels like grief — you're stuck between states and can't move until something resolves.", daysAgo: 1 },
+        { au: 0, text: "What got me is how 'loading' feels like grief - you're stuck between states and can't move until something resolves.", daysAgo: 1 },
       ]},
-      { au: 3, daysAgo: 4, title: "Sadie vs Sam — who do you relate to more?", body: "I'm firmly Team Sadie. The way she pours herself into work and still feels unseen resonates deeply. Sam's arc felt too passive at times.", likes: [0,1,2,4,5], replies: [
-        { au: 4, text: "Sam for me, actually. His path felt more like someone learning how to belong — flawed and earnest.", daysAgo: 3 },
+      { au: 3, daysAgo: 4, title: "Sadie vs Sam - who do you relate to more?", body: "I'm firmly Team Sadie. The way she pours herself into work and still feels unseen resonates deeply. Sam's arc felt too passive at times.", likes: [0,1,2,4,5], replies: [
+        { au: 4, text: "Sam for me, actually. His path felt more like someone learning how to belong - flawed and earnest.", daysAgo: 3 },
       ]},
-      { au: 0, daysAgo: 6, title: "Pacing discussion: did the time jumps work for you?", body: "Some chapters felt like years flew by and others like we were in slow motion inside a single afternoon. I think that's the point — but curious what the group thought.", likes: [1,4], replies: [] },
+      { au: 0, daysAgo: 6, title: "Pacing discussion: did the time jumps work for you?", body: "Some chapters felt like years flew by and others like we were in slow motion inside a single afternoon. I think that's the point - but curious what the group thought.", likes: [1,4], replies: [] },
     ]
   )
   await addChat(club1.id, club1Members.map(u => u.id), [
@@ -151,10 +151,10 @@ async function main() {
     await prisma.memberProgress.create({ data: { userId: club2Members[i].id, itemId: item2Current.id, progress: prog2[i] } })
   }
   await addPosts(club2.id, club2Members.map(u => u.id), [
-    { au: 1, daysAgo: 3, title: "The courtroom scenes and the question of objective truth", body: "Triet builds the entire film around the impossibility of ever knowing what really happened. The courtroom becomes a mirror for how we construct narratives — and how they can destroy us.", likes: [0,2,3], replies: [
+    { au: 1, daysAgo: 3, title: "The courtroom scenes and the question of objective truth", body: "Triet builds the entire film around the impossibility of ever knowing what really happened. The courtroom becomes a mirror for how we construct narratives - and how they can destroy us.", likes: [0,2,3], replies: [
       { au: 0, text: "And the dog! The dog becomes the most reliable witness in the whole film. That scene is devastating.", daysAgo: 3 },
     ]},
-    { au: 2, daysAgo: 7, title: "Sound design discussion — the music argument scene", body: "That scene where the prosecution plays the recorded argument and the defense reframes it is one of the most technically brilliant sequences I've seen this year.", likes: [0,1], replies: [] },
+    { au: 2, daysAgo: 7, title: "Sound design discussion - the music argument scene", body: "That scene where the prosecution plays the recorded argument and the defense reframes it is one of the most technically brilliant sequences I've seen this year.", likes: [0,1], replies: [] },
   ])
   await addChat(club2.id, club2Members.map(u => u.id), [
     { au: 2, text: 'The final shot is going to stay with me for weeks.', minsAgo: 180 },
@@ -212,7 +212,7 @@ async function main() {
     await prisma.memberProgress.create({ data: { userId: club4Members[i].id, itemId: item4Current.id, progress: prog4[i] } })
   }
   await addPosts(club4.id, club4Members.map(u => u.id), [
-    { au: 1, daysAgo: 5, title: "The Omega attack system is game-changing", body: "Supergiant completely rethought the combat loop. Charging Omega attacks during a run adds so much more decision-making — do you hold for the big hit or keep the pressure up?", likes: [0,2,3], replies: [
+    { au: 1, daysAgo: 5, title: "The Omega attack system is game-changing", body: "Supergiant completely rethought the combat loop. Charging Omega attacks during a run adds so much more decision-making - do you hold for the big hit or keep the pressure up?", likes: [0,2,3], replies: [
       { au: 0, text: "I keep forgetting to use them and then dying because I wasted the buildup. Still learning.", daysAgo: 5 },
       { au: 3, text: "Build your Hexes around Omega and it completely breaks the mid-game in the best way.", daysAgo: 4 },
     ]},

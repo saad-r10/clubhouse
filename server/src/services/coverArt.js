@@ -94,7 +94,7 @@ async function lookupIGDB(title) {
   const rawUrl = data?.[0]?.cover?.url
   if (!rawUrl) return null
 
-  // IGDB returns //images.igdb.com/…/t_thumb/hash.jpg — upgrade to t_cover_big
+  // IGDB returns //images.igdb.com/…/t_thumb/hash.jpg - upgrade to t_cover_big
   return `https:${rawUrl.replace('t_thumb', 't_cover_big')}`
 }
 
@@ -112,7 +112,7 @@ export async function lookupCover(title, subtitle, type) {
     else if (type === 'game') url = await lookupIGDB(title)
     // podcast: no supported API
   } catch {
-    // network error or timeout — fall through to null
+    // network error or timeout - fall through to null
   }
 
   CACHE.set(key, { url, expires: Date.now() + TTL })

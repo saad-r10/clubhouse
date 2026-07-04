@@ -64,7 +64,7 @@ export default function NotificationBell({ onNavigate }) {
   return (
     <div className="relative">
       <button onClick={() => setOpen(o => !o)}
-        aria-label={unreadCount > 0 ? `Notifications — ${unreadCount} unread` : 'Notifications'}
+        aria-label={unreadCount > 0 ? `Notifications - ${unreadCount} unread` : 'Notifications'}
         aria-expanded={open}
         aria-haspopup="true"
         className="relative rounded-lg p-1.5 transition-colors focus-ring"

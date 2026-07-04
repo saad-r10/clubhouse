@@ -38,7 +38,7 @@ export function initSocketServer(httpServer, corsOrigins) {
       for (const { clubId } of memberships) {
         socket.join(`club:${clubId}`)
       }
-    } catch { /* non-fatal — live events just won't arrive */ }
+    } catch { /* non-fatal - live events just won't arrive */ }
 
     socket.on('chat:join', (clubId) => {
       socket.join(`club:${clubId}`)

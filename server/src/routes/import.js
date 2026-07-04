@@ -70,7 +70,7 @@ router.post('/', requireAuth, [
   res.json({ imported, skipped, total: items.length })
 }))
 
-// GET /api/import — fetch the user's personal library
+// GET /api/import - fetch the user's personal library
 router.get('/', requireAuth, asyncHandler(async (req, res) => {
   const { type, source } = req.query
 
@@ -87,7 +87,7 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
   res.json(items)
 }))
 
-// DELETE /api/import/:id — remove a personal rating
+// DELETE /api/import/:id - remove a personal rating
 router.delete('/:id', requireAuth, asyncHandler(async (req, res) => {
   const id = Number(req.params.id)
   const item = await prisma.personalRating.findUnique({ where: { id } })

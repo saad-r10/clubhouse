@@ -67,7 +67,7 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
     ? (rated.reduce((s, r) => s + r.rating, 0) / rated.length).toFixed(1)
     : 0
 
-  // Monthly breakdown — count unique finished items per month
+  // Monthly breakdown - count unique finished items per month
   const now = new Date()
   const monthly = []
   for (let i = 5; i >= 0; i--) {

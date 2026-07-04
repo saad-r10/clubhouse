@@ -120,7 +120,7 @@ export default function Onboarding() {
                   Welcome{user ? `, ${user.displayName.split(' ')[0]}` : ''}!
                 </h1>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-55)', maxWidth: '360px', margin: '0 auto' }}>
-                  Hobbyist is where you and your friends track what you're reading, watching, playing, and listening to — together.
+                  Hobbyist is where you and your friends track what you're reading, watching, playing, and listening to - together.
                 </p>
               </div>
 
@@ -160,7 +160,7 @@ export default function Onboarding() {
                   What do you enjoy?
                 </h2>
                 <p className="text-sm" style={{ color: 'var(--text-50)' }}>
-                  Pick everything that applies — we'll tailor your discovery feed to match.
+                  Pick everything that applies - we'll tailor your discovery feed to match.
                 </p>
               </div>
 
